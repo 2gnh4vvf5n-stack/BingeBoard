@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BingeBoard</title>
+  <meta name="description" content="Hub d'accès rapide, suivi de visionnage et gestion des abonnements vidéo." />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>BingeBoard</h1>
+      <span class="subtitle">Hub · Suivi · Abonnements</span>
+    </div>
+    <div class="header-actions">
+      <button id="export-btn" type="button" class="btn btn-secondary">Export JSON</button>
+      <label for="import-input" class="btn btn-secondary">Import JSON</label>
+      <input id="import-input" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Navigation principale">
+    <button class="tab-btn active" data-tab="hub" role="tab" aria-selected="true">Hub</button>
+    <button class="tab-btn" data-tab="watchlist" role="tab" aria-selected="false">Suivi</button>
+    <button class="tab-btn" data-tab="subscriptions" role="tab" aria-selected="false">Abonnements</button>
+  </nav>
+
+  <main class="app-main">
+    <!-- Onglet 1 : Hub & lancement rapide -->
+    <section id="tab-hub" class="tab-panel active" role="tabpanel">
+      <div class="panel-top">
+        <h2>Accès rapide</h2>
+        <input id="quick-search" type="search" placeholder="Titre à ouvrir ou rechercher..." />
+      </div>
+      <div id="hub-grid" class="card-grid"></div>
+    </section>
+
+    <!-- Onglet 2 : Suivi (Watching / Wishlist / Watched) -->
+    <section id="tab-watchlist" class="tab-panel" role="tabpanel">
+      <div class="panel-top">
+        <h2>Ma liste de visionnage</h2>
+        <button id="add-media-btn" type="button" class="btn btn-primary">+ Ajouter un titre</button>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-status="all">Tout</button>
+        <button class="filter-btn" data-status="watching">Watching</button>
+        <button class="filter-btn" data-status="wishlist">Wishlist</button>
+        <button class="filter-btn" data-status="watched">Watched</button>
+      </div>
+      <div id="watchlist-container" class="stack-list"></div>
+    </section>
+
+    <!-- Onglet 3 : Abonnements -->
+    <section id="tab-subscriptions" class="tab-panel" role="tabpanel">
+      <div class="panel-top">
+        <h2>Abonnements & budget</h2>
+        <button id="add-sub-btn" type="button" class="btn btn-primary">+ Ajouter un service</button>
+      </div>
+      <div id="budget-summary" class="summary-box"></div>
+      <div id="subscriptions-list" class="stack-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
