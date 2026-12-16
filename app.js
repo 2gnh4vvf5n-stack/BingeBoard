@@ -420,3 +420,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("quick-search")?.addEventListener("input", renderHub);
   renderAll();
 });
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      console.error("Erreur Service Worker :", err);
+    });
+  });
+}
